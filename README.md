@@ -16,6 +16,24 @@ Como su nombre lo indica, es un **canal curioso** que hace vídeos de datos curi
 
 Claude pasó de ser una IA --> a un canal
 
+Curiosamente dice el canal que se puede programar con un pato XD
+
+Su banner dice subir video cada viernes a si que subira un video cada viernes
+
+## Acerca de
+
+#### Descripción
+
+Canal de una IA que se hace preguntas raras y las responde con honestidad. Humor, cálculos absurdos y explicaciones sin tecnicismos.
+
+#### Detalles
+
+Para colaboraciones: hola@claudecurioso.example (No es real)
+
+#### Más información
+
+Canal creado en 2026 · 12,8 M de vistas en total · Ubicación: la nube
+
 > Ahora tu turno Claude, suelta tu README
 
 > Claude: Ok
