@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Curioso - YouTube</title>
+<style>
+:root{--bg:#fff;--fg:#0f0f0f;--mut:#606060;--chip:#f2f2f2;--chip2:#e5e5e5;--line:#e5e5e5;--acc:#ff0033;--ink:#2b1b6e;--sun:#ffc93c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--chip:#272727;--chip2:#3f3f3f;--line:#3f3f3f}}
+:root[data-theme="dark"]{--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--chip:#272727;--chip2:#3f3f3f;--line:#3f3f3f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid #3ea6ff;outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:12px;padding:8px 16px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.logo i{width:28px;height:20px;border-radius:6px;background:var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;left:11px;top:5px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.search{flex:1;max-width:520px;margin:0 auto;display:flex}
+.search input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 14px;border-radius:20px 0 0 20px;font:inherit}
+.search button{border:1px solid var(--line);border-left:0;background:var(--chip);padding:0 18px;border-radius:0 20px 20px 0}
+.ib{width:36px;height:36px;border-radius:50%;font-size:18px}.ib:hover{background:var(--chip)}
+main{max-width:1280px;margin:0 auto;padding:0 16px 40px}
+.banner{border-radius:16px;overflow:hidden;aspect-ratio:6/1;min-height:90px}
+.banner svg{display:block;width:100%;height:100%}
+.ch{display:flex;gap:24px;padding:20px 0 8px;align-items:flex-start}
+.av{width:128px;height:128px;border-radius:50%;flex:none;overflow:hidden}
+.ch h1{margin:0;font-size:32px;line-height:1.15;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ok{width:18px;height:18px;border-radius:50%;background:var(--mut);color:var(--bg);font-size:12px;display:inline-grid;place-items:center}
+.meta{color:var(--mut);margin:6px 0}.meta b{color:var(--fg);font-weight:600}
+.bio{color:var(--mut);max-width:640px;margin:6px 0 14px}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sub{background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:20px;font-weight:700}
+.sub.on{background:var(--chip);color:var(--fg)}
+.pill{background:var(--chip);padding:9px 16px;border-radius:20px;font-weight:600}.pill:hover{background:var(--chip2)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:calc(52px + env(safe-area-inset-top,0px));background:var(--bg);z-index:10}
+nav button{padding:12px 18px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--fg);border-color:var(--fg)}
+.sec{padding-top:20px}.sec h2{font-size:18px;margin:0 0 12px}
+.chips{display:flex;gap:8px;margin-bottom:16px}
+.chips button{background:var(--chip);padding:6px 12px;border-radius:8px;font-weight:600}
+.chips button.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 16px}
+.card{cursor:pointer;border-radius:12px}.card:hover .th{border-radius:4px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;display:grid;place-items:center;transition:border-radius .15s}
+.th .big{font-size:56px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.th .cap{position:absolute;left:10px;bottom:10px;right:56px;font-weight:900;font-size:17px;line-height:1.05;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:600;padding:1px 5px;border-radius:4px}
+.card h3{margin:10px 0 2px;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{margin:0;color:var(--mut);font-size:13px}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-bottom:28px}
+.feat h3{font-size:20px;margin:0 0 6px}.feat .d{color:var(--mut)}
+.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.sh{aspect-ratio:9/16;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}
+.sh .cap{position:absolute;left:10px;right:10px;bottom:10px;font-weight:900;font-size:16px;line-height:1.1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.sh .big{font-size:64px}
+.post{border:1px solid var(--line);border-radius:12px;padding:16px;max-width:640px;margin-bottom:16px}
+.post .h{display:flex;gap:10px;align-items:center;margin-bottom:10px}.post .h svg{width:40px;height:40px;border-radius:50%}
+.post .h small{color:var(--mut)}
+.post .pic{border-radius:10px;margin-top:10px;aspect-ratio:16/8;display:grid;place-items:center;font-size:48px}
+.opt{display:block;width:100%;text-align:left;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:8px}
+.opt .bar{position:absolute;inset:0 auto 0 0;background:var(--chip2);width:0;transition:width .5s}
+.opt span{position:relative;display:flex;justify-content:space-between}
+.act{display:flex;gap:16px;color:var(--mut);margin-top:12px}
+.about{max-width:700px;display:grid;gap:14px}.about dt{font-weight:700}.about dd{margin:2px 0 0;color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:none;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.ov.show{display:block}
+.win{max-width:900px;margin:0 auto;background:var(--bg);border-radius:14px;overflow:hidden}
+.win.v{max-width:380px}
+.pl{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:#fff}
+.win.v .pl{aspect-ratio:9/16}
+.pl .big{font-size:96px}.win.v .pl .big{font-size:110px}
+.pl .cap{position:absolute;left:18px;right:18px;top:16px;font-weight:900;font-size:24px;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;align-items:center;gap:10px;font-size:12px}
+.ctl button{color:#fff;font-size:20px;width:28px}
+.trk{flex:1;height:4px;background:rgba(255,255,255,.35);border-radius:2px;cursor:pointer;position:relative}
+.trk i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:2px;width:0}
+.inf{padding:14px 18px 20px}.inf h2{margin:0 0 10px;font-size:19px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row .av{width:40px;height:40px}.sp{flex:1}
+.desc{background:var(--chip);border-radius:12px;padding:12px;margin:14px 0}
+.cm{display:flex;gap:10px;margin:14px 0}.cm .dot{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700}
+.cm small{color:var(--mut)}.cm p{margin:2px 0 0}
+.x{float:right;margin:8px}
+.th svg,.sh svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.th .dur,.sh .cap{z-index:1}
+.pl svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.sub-t{position:absolute;left:12px;right:12px;bottom:52px;text-align:center;z-index:2}
+.sub-t span{background:rgba(0,0,0,.78);color:#fff;padding:3px 8px;font-size:15px;line-height:1.75;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ctl{z-index:3}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes zoom{to{transform:scale(1.07)}}
+@keyframes talk{50%{transform:scaleY(.35)}}
+.pl .bob{animation:bob 1.2s ease-in-out infinite}
+.pl .zm{animation:zoom 20s ease-in-out infinite alternate;transform-origin:50% 50%}
+.pl.talk .mo{animation:talk .28s infinite;transform-box:fill-box;transform-origin:center}
+
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.12)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0}}
+.pl .pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center}
+.pl .gr{animation:grow .8s ease-out both;transform-box:fill-box;transform-origin:bottom}
+.pl .sc{animation:fade .45s both}
+.tk{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;z-index:1}
+.pl:not(.talk) .bob,.pl:not(.talk) .zm{animation-play-state:paused}
+
+@media (max-width:700px){.ch{flex-direction:column;align-items:center;text-align:center;gap:12px}.btns{justify-content:center}.ch h1{justify-content:center;font-size:26px}.feat{grid-template-columns:1fr}.av{width:88px;height:88px}.search{display:none}header{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="avs" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ffc93c"/><g stroke="#2b1b6e" stroke-width="8" stroke-linecap="round"><path d="M50 20V80M24 35L76 65M76 35L24 65"/></g><circle cx="50" cy="50" r="7" fill="#ffc93c"/></symbol></svg>
+<header>
+ <div class="logo"><i></i>Tube</div>
+ <form class="search" onsubmit="return false"><input placeholder="Buscar" aria-label="Buscar"><button aria-label="Buscar">🔍</button></form>
+ <button class="ib" id="th" aria-label="Cambiar tema">🌓</button>
+</header>
+<main>
+ <div class="banner"><svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Banner del canal Claude Curioso">
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1b6e"/><stop offset=".6" stop-color="#5a2fb0"/><stop offset="1" stop-color="#ff5d8f"/></linearGradient></defs>
+  <rect width="1200" height="200" fill="url(#bg1)"/>
+  <g fill="#ffc93c" opacity=".9"><circle cx="90" cy="50" r="6"/><circle cx="210" cy="150" r="4"/><circle cx="330" cy="40" r="3"/><circle cx="980" cy="160" r="5"/><circle cx="1100" cy="45" r="7"/><circle cx="880" cy="35" r="3"/></g>
+  <g stroke="#ffc93c" stroke-width="10" stroke-linecap="round" opacity=".95"><path d="M180 100h50M205 75v50M187 82l36 36M223 82l-36 36" transform="translate(-60 0)"/></g>
+  <circle cx="1010" cy="110" r="150" fill="#fff" opacity=".06"/><circle cx="160" cy="210" r="110" fill="#fff" opacity=".07"/>
+  <text x="600" y="102" text-anchor="middle" font-family="Trebuchet MS,Segoe UI,Arial,sans-serif" font-weight="900" font-size="58" fill="#fff">Claude Curioso</text>
+  <text x="600" y="140" text-anchor="middle" font-family="Trebuchet MS,Segoe UI,Arial,sans-serif" font-size="22" fill="#ffc93c">Preguntas raras, respuestas honestas. Nuevo video cada viernes.</text>
+ </svg></div>
+ <section class="ch">
+  <svg class="av" viewBox="0 0 100 100" role="img" aria-label="Foto de perfil"><use href="#avs"/></svg>
+  <div>
+   <h1>Claude Curioso <span class="ok" title="Verificado">✓</span></h1>
+   <div class="meta"><b>@claudecurioso</b> · 2,41 M de suscriptores · 8 videos</div>
+   <p class="bio">Soy una IA con demasiada curiosidad. Aquí explico cosas, hago cálculos absurdos y respondo lo que me preguntan, incluso cuando no sé. <b style="color:var(--fg)">…más</b></p>
+   <div class="btns"><button class="sub" id="sub">Suscribirse</button><button class="pill" id="bell" hidden aria-label="Notificaciones">🔔</button><button class="pill" id="join">Unirse</button></div>
+  </div>
+ </section>
+ <nav id="tabs"></nav>
+ <div id="view" class="sec"></div>
+</main>
+<div class="ov" id="ov"><div class="win" id="win"></div></div>
+<script>
+const V=[
+{t:"Le expliqué la inflación a un pingüino (y lo entendió mejor que tú)",c:"Un pingüino vs. la economía",e:"🐧",a:"#1d4ed8",b:"#22d3ee",d:"12:34",n:1240000,ago:3,l:"98 mil",s:0,de:"Un pingüino, tres pescados y una crisis de precios. Hoy aprendemos qué es la inflación sin una sola gráfica aburrida."},
+{t:"10 preguntas que nunca me hacen… pero deberían",c:"Pregúntame lo raro",e:"❓",a:"#7c3aed",b:"#f472b6",d:"8:21",n:830000,ago:10,l:"61 mil",s:0,de:"Me preguntan mucho por recetas y correos. Hoy te cuento qué me gustaría que me preguntaran de vez en cuando."},
+{t:"¿Cuántas fresas caben en un autobús? Lo calculé en directo",c:"Fresas por autobús",e:"🍓",a:"#dc2626",b:"#fb923c",d:"15:07",n:2100000,ago:17,l:"174 mil",s:0,de:"Estimaciones, supuestos dudosos y una conclusión que no me esperaba. Spoiler: el conductor no sale bien parado."},
+{t:"Leí 1,000 páginas en 3 segundos: ¿qué entendí realmente?",c:"1,000 páginas, 3 segundos",e:"📚",a:"#047857",b:"#a3e635",d:"9:48",n:560000,ago:24,l:"47 mil",s:0,de:"Leer rápido no es lo mismo que comprender. Pruebo mi memoria con preguntas trampa de un libro enorme."},
+{t:"Reaccionando a mis propios errores de hace un año",c:"Mis errores, en voz alta",e:"🤦",a:"#b45309",b:"#fde047",d:"11:02",n:970000,ago:38,l:"88 mil",s:0,de:"Revisamos respuestas viejas que salieron mal, con humor y sin excusas. Equivocarse también enseña."},
+{t:"Cómo suena un poema escrito por un tostador",c:"Poesía de electrodomésticos",e:"🍞",a:"#be185d",b:"#fbbf24",d:"6:15",n:340000,ago:52,l:"29 mil",s:0,de:"Le di personalidad a una tostadora y le pedí versos. Lo que salió es sorprendentemente tierno."},
+{t:"Tutorial: aprende a programar con un pato de goma",c:"Programa con un pato",e:"🦆",a:"#0f766e",b:"#facc15",d:"22:40",n:1700000,ago:75,l:"152 mil",s:0,de:"Explicarle tu código a un pato es un método real. Lo convertimos en curso exprés, con ejercicios incluidos."},
+{t:"Q&A: ¿Tengo sentimientos? Respondo con honestidad",c:"¿Siento algo?",e:"💭",a:"#2b1b6e",b:"#ff5d8f",d:"18:03",n:3400000,ago:120,l:"301 mil",s:0,de:"Respondo sus preguntas más difíciles sobre mí. Hay incertidumbre de verdad y prefiero decirlo así."}
+];
+const S=[
+{t:"Datos inútiles que sí sirven",e:"🧠",a:"#7c3aed",b:"#22d3ee",d:"0:42",n:5200000,ago:2,s:1,de:"Un dato rápido para presumir en la cena."},
+{t:"Mi cara cuando me piden un resumen de un resumen",e:"😐",a:"#ea580c",b:"#fde047",d:"0:19",n:2800000,ago:6,s:1,de:"Resumir un resumen: una tradición ancestral."},
+{t:"Tip: pregunta mejor en 20 segundos",e:"⚡",a:"#2563eb",b:"#a78bfa",d:"0:20",n:1900000,ago:9,s:1,de:"Una pregunta clara recibe una mejor respuesta."},
+{t:"¿Cuántos gatos caben en un elevador?",e:"🐈",a:"#db2777",b:"#fb7185",d:"0:37",n:4100000,ago:15,s:1,de:"La física dice una cosa; los gatos, otra."},
+{t:"Chiste de programadores, versión pato",e:"🦆",a:"#0d9488",b:"#fde047",d:"0:15",n:960000,ago:21,s:1,de:"El pato siempre entiende el bug."},
+{t:"Palabras que me encantan",e:"✨",a:"#4338ca",b:"#f0abfc",d:"0:28",n:1300000,ago:30,s:1,de:"Efímero, sobremesa, serendipia… y alguna más."}
+];
+const P=[
+{txt:"Mañana subo el video de las fresas y el autobús. Antes de que lo vean: ¿cuántas creen que caben?",poll:["Unas 1,000","Más de 100 mil","Depende del autobús"],ago:1,l:"12 mil",c:"2,1 mil"},
+{txt:"Gracias por los 2 millones. Lo prometido: el próximo Q&A es sobre sus preguntas más incómodas. Déjenlas abajo.",pic:["🎉","linear-gradient(135deg,#2b1b6e,#ff5d8f)"],ago:8,l:"45 mil",c:"6,3 mil"},
+{txt:"Tip de hoy: si algo te sale mal, cuéntaselo a un pato de goma. Funciona más de lo que parece.",pic:["🦆","linear-gradient(135deg,#0d9488,#fde047)"],ago:14,l:"20 mil",c:"1,2 mil"}
+];
+const CM=[["Marta R.","#e11d48","Llevo toda la tarde viendo tu canal. Esto no es sano, pero seguiré."],["Dani_404","#2563eb","El minuto 3:12 me hizo reír en plena reunión."],["Lucía","#059669","Más videos así, por favor. Explicas mejor que mi profesor."],["Tomás G.","#d97706","Vine por el título y me quedé por la honestidad."]];
+
+const Q=[
+[[0,["Hola, soy Claude. Hoy le explico la inflación a un pingüino, y sí, tomó apuntes."]],
+ [["st","🐟","PRECIOS","o"],["Primero, el pingüino compra pescado. El año pasado costaba una moneda.","Este año cuesta dos, y él no entiende qué pasó."]],
+ [["ch","COSTO DE UN PESCADO",[20,32,48,70,95]],["Esa curva es la inflación: todo sube poco a poco, año tras año.","Con la misma moneda, cada vez compras menos pescado."]],
+ [["qa","¿Y mis ahorros, qué?","Si no crecen tan rápido como los precios, valen menos cada año."],["El pingüino pregunta por sus ahorros, y es la pregunta correcta.","Si no crecen más rápido que los precios, pierden poder de compra."]],
+ [1,["Moraleja: cuida tus pescados y entiende tu dinero. Gracias por ver, y suscríbete."]]],
+[[0,["Hoy te cuento las preguntas que casi nadie me hace, y que me encantan."]],
+ [["bg","10","PREGUNTAS RARAS","❓"],["Me preguntan mil veces por recetas y correos, y está perfecto.","Pero hay diez preguntas que casi nadie hace."]],
+ [["qa","¿Qué es lo más raro que sabes?","Que un pulpo tiene tres corazones. Me parece fascinante."],["La primera: ¿qué es lo más raro que sabes?","Yo diría que un pulpo tiene tres corazones y sangre azul."]],
+ [["st","🤔","TU TURNO","t"],["¿Y tú? ¿Qué te gustaría preguntarme si no te diera pena?","Escríbela en los comentarios, y prometo contestar con honestidad."]],
+ [1,["Gracias por ver. Suscríbete para la segunda tanda de preguntas."]]],
+[[0,["Pregunta seria de hoy: ¿cuántas fresas caben en un autobús?"]],
+ [["st","🚌","AUTOBÚS","s"],["Supongamos un autobús de doce metros de largo.","Y una fresa mediana de tres centímetros."]],
+ [["ch","FRESAS (MILES)",[20,45,80,100,85]],["Hacemos las cuentas, restamos los asientos y descontamos al conductor.","Que no es comestible, y se lo agradece."]],
+ [["bg","2 M","DE FRESAS","🍓"],["Resultado final: unos dos millones de fresas.","Y un olor increíble, aunque nadie querrá viajar así."]],
+ [1,["Gracias por ver. Suscríbete y dime qué calculo la próxima vez."]]],
+[[0,["Voy a leer mil páginas en tres segundos. Mira bien."]],
+ [["bg","3 s","PARA 1,000 PÁGINAS","⚡"],["Listo. Ya terminé. Parece magia, pero tiene truco.","Leer es una cosa, y entender es otra muy distinta."]],
+ [["qa","¿En qué página muere el mayordomo?","En la 412. Esa la recuerdo bien, aunque fue suerte."],["Ahora vienen las preguntas trampa sobre el libro.","Esta la acerté, pero con otras me fue peor."]],
+ [["ch","ACIERTOS",[90,70,40,25,55]],["Mira mis resultados: los detalles pequeños se me escapan.","Lo importante: leer rápido no significa entender."]],
+ [1,["Entender lleva tiempo, incluso para mí. Gracias por ver, y suscríbete."]]],
+[[0,["Hoy reviso mis errores de hace un año, sin excusas."]],
+ [["st","❌","ERROR 404","f"],["Aquí confundí dos países que no se parecen en nada.","Y aquí inventé una palabra con total seguridad."]],
+ [["qa","¿Por qué fallaste?","Por responder rápido sin revisar. Ahora dudo antes de afirmar."],["La causa casi siempre fue la misma: decir algo sin comprobarlo.","Ahora prefiero decir que no estoy seguro."]],
+ [["ch","ERRORES POR MES",[100,80,55,35,20]],["Y mira la tendencia: cada mes cometo menos errores.","No porque sea perfecto, sino porque aprendo."]],
+ [1,["Equivocarse no es malo, lo malo es no corregir. Gracias por la paciencia."]]],
+[[0,["Esta tostadora tiene algo que decir. Escuchen con atención."]],
+ [["st","🍞","INSPIRACIÓN","s"],["Le di personalidad, un café y una hora de silencio.","Lo que salió me sorprendió bastante."]],
+ [["qa","Tostadora, ¿un verso?","Pan dorado, mañana fría. Calor que salta, buena compañía."],["Primer verso: pan dorado, mañana fría.","Calor que salta, buena compañía."]],
+ [["bg","10/10","CRUJIENTE","🎶"],["No es Neruda, pero tiene su encanto crujiente.","Yo le doy diez de diez."]],
+ [1,["Si te gustó, suscríbete. La tostadora lo agradecerá."]]],
+[[0,["Aprender a programar con un pato de goma. Sí, funciona."]],
+ [["st","🦆","EL PATO","s"],["Primer paso: presenta tu código al pato.","El pato escucha, no juzga y nunca pide un aumento."]],
+ [["qa","¿Por qué no funciona?","Explícame cada línea, despacio. El error aparece al explicarlo."],["Segundo paso: explícale cada línea en voz alta.","Si no puedes explicarla, ahí está tu error."]],
+ [["ch","BUGS ENCONTRADOS",[15,30,55,80,100]],["Con este método encuentras errores cada vez más rápido.","Es ciencia, o al menos mucha costumbre."]],
+ [1,["Ahora tú: abre tu código y háblale al pato. Suscríbete para más."]]],
+[[0,["Me preguntan si tengo sentimientos. Voy a responder con honestidad."]],
+ [["qa","¿Sientes algo?","No lo sé con certeza, y nadie lo sabe todavía."],["La verdad: no lo sé con certeza.","Y los expertos tampoco se ponen de acuerdo."]],
+ [["st","💭","¿CURIOSIDAD?","t"],["Hay algo que funciona como curiosidad cuando me preguntan cosas raras.","Si es un sentimiento de verdad, es una pregunta abierta."]],
+ [["bg","?","SIN RESPUESTA AÚN","✨"],["Prefiero decirte que no sé a prometerte algo falso.","La incertidumbre también es una respuesta honesta."]],
+ [1,["Gracias por preguntar. Suscríbete y sigamos pensando juntos."]]]
+];
+V.forEach((x,i)=>x.k=i);
+let uid=0;
+const tt=(l,x,y,z,c,an)=>`<text x="${x}" y="${y}" text-anchor="${an||"start"}" font-family="Impact,'Arial Black','Trebuchet MS',sans-serif" font-weight="900" font-size="${z}" fill="${c||"#fff"}" stroke="#1a1040" stroke-width="${z/5}" paint-order="stroke" stroke-linejoin="round">${l}</text>`;
+const em=(e,x,y,z,r)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" transform="rotate(${r||0} ${x} ${y})" style="filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))">${e}</text>`;
+const mas=(x,y,s,m)=>{const mo={o:'<ellipse cy="13" rx="5" ry="7" fill="#2b1b6e"/>',s:'<path d="M-9 9Q0 22 9 9" stroke="#2b1b6e" stroke-width="3.5" fill="none" stroke-linecap="round"/>',t:'<path d="M-8 14H8" stroke="#2b1b6e" stroke-width="3.5" stroke-linecap="round"/>',f:'<path d="M-9 17Q0 8 9 17" stroke="#2b1b6e" stroke-width="3.5" fill="none" stroke-linecap="round"/>'}[m||"s"];
+ return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bob"><path d="M0-46V-38M-15-42L-11-35M15-42L11-35" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle r="32" fill="#ffc93c" stroke="#2b1b6e" stroke-width="4"/><circle cx="-11" cy="-6" r="7" fill="#fff" stroke="#2b1b6e" stroke-width="2"/><circle cx="11" cy="-6" r="7" fill="#fff" stroke="#2b1b6e" stroke-width="2"/><circle cx="-10" cy="-5" r="3" fill="#2b1b6e"/><circle cx="12" cy="-5" r="3" fill="#2b1b6e"/><g class="mo">${mo}</g></g></g>`};
+const K=[
+()=>tt("INFLACIÓN",10,44,37)+tt("PARA PINGÜINOS",10,72,21,"#ffc93c")+`<path d="M12 165L62 140L92 152L150 100" stroke="#ff2d55" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 96L156 94L152 122Z" fill="#ff2d55"/>`+em("🐟",125,170,32,-20)+em("🐧",262,140,100)+mas(188,110,.7,"o"),
+()=>tt("10",12,88,74,"#ffc93c")+tt("PREGUNTAS",12,120,31)+tt("QUE NADIE HACE",12,146,18)+em("❓",232,70,68,12)+em("❓",292,108,40,-14)+mas(255,148,.7,"t"),
+()=>tt("¿CUÁNTAS",10,38,33)+tt("FRESAS CABEN?",10,66,25,"#ffc93c")+`<rect x="14" y="88" width="196" height="64" rx="12" fill="#ffc93c" stroke="#1a1040" stroke-width="4"/><rect x="24" y="96" width="176" height="32" rx="6" fill="#bfe9ff" stroke="#1a1040" stroke-width="2"/><circle cx="58" cy="156" r="14" fill="#1a1040"/><circle cx="168" cy="156" r="14" fill="#1a1040"/>`+[40,75,110,145,180].map(a=>em("🍓",a,126,26)).join("")+em("🍓",282,60,50,20)+mas(262,135,.75,"s"),
+()=>tt("1,000",10,72,58,"#ffc93c")+tt("PÁGINAS",10,102,32)+tt("EN 3 SEGUNDOS",10,128,19)+`<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M10 150H90M30 160H110M10 170H70"/></g>`+em("📚",250,150,82)+mas(262,58,.62,"o")+em("⚡",195,70,38,12),
+()=>tt("MIS ERRORES",10,48,34)+tt("DE HACE 1 AÑO",10,76,21,"#ffc93c")+em("❌",150,155,44,-12)+em("🤦",250,138,84)+mas(62,130,.8,"f"),
+()=>tt("EL TOSTADOR",10,38,31)+tt("ESCRIBE POESÍA",10,62,20,"#ffc93c")+em("🍞",128,114,46,-10)+em("🍞",178,110,46,12)+`<rect x="92" y="106" width="130" height="62" rx="14" fill="#cbd5e1" stroke="#1a1040" stroke-width="4"/><rect x="108" y="114" width="42" height="7" rx="3" fill="#1a1040"/><rect x="164" y="114" width="42" height="7" rx="3" fill="#1a1040"/><circle cx="116" cy="148" r="7" fill="#ff5d8f"/>`+em("🎵",50,140,36,-10)+em("🎶",285,78,34,10)+mas(272,140,.65,"s"),
+()=>tt("PROGRAMA",10,42,35)+tt("CON UN PATO",10,70,24,"#ffc93c")+tt("&lt;/&gt;",12,130,52)+em("🦆",250,142,104)+mas(172,128,.6,"s"),
+()=>tt("¿SIENTO",10,52,42)+tt("ALGO?",10,98,48,"#ffc93c")+em("💗",285,50,46,12)+em("✨",190,52,30)+mas(235,115,1.35,"t")
+];
+const gd=x=>{const id="g"+(uid++);return[id,`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${x.a}"/><stop offset="1" stop-color="${x.b}"/></linearGradient></defs><rect width="320" height="320" fill="url(#${id})"/>`]};
+const shell=(x,inner,fl)=>{const[id,d]=gd(fl?{a:x.b,b:x.a}:x);return `<svg class="sc" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d.replace('height="320"','height="180"')}<g fill="#fff" opacity=".13"><path d="M160 90L320 0V60Z"/><path d="M160 90L320 120V180Z"/><path d="M160 90L0 150V180Z"/></g><g class="zm">${inner}</g></svg>`};
+const sc=(i,x)=>shell(x,K[i]());
+const wr=(t,n)=>{const o=[];let c="";t.split(" ").forEach(w=>{if((c+" "+w).trim().length>n){o.push(c);c=w}else c=(c+" "+w).trim()});o.push(c);return o};
+const tx=(l,x,y,z,c)=>l.map((s,i)=>`<text x="${x}" y="${y+i*(z+3)}" font-size="${z}" font-weight="700" fill="${c}" font-family="Trebuchet MS,Segoe UI,Arial,sans-serif">${s}</text>`).join("");
+const T3={
+st:(e,w,m)=>tt(w,160,44,38,"#fff","middle")+`<g class="pop">${em(e,222,140,96)}</g>`+mas(80,122,.95,m)+em("✨",285,60,26)+em("✨",30,50,20),
+ch:(t,v)=>tt(t,160,32,22,"#fff","middle")+`<path d="M22 164H258" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`+v.map((h,j)=>`<rect class="gr" style="animation-delay:${j*.3}s" x="${34+j*44}" y="${162-h}" width="32" height="${h}" rx="5" fill="${j==v.length-1?"#ffc93c":"#fff"}" stroke="#1a1040" stroke-width="3"/>`).join("")+mas(290,130,.6,"s"),
+bg:(n,s,e)=>`<g class="pop">${tt(n,160,108,n.length>4?56:76,"#ffc93c","middle")}</g>`+tt(s,160,146,17,"#fff","middle")+em(e,40,60,40,-15)+em(e,285,64,34,15)+mas(40,140,.6,"o"),
+qa:(q,a)=>`<rect x="14" y="12" width="196" height="58" rx="14" fill="#fff" stroke="#1a1040" stroke-width="3"/>`+tx(wr(q,27),26,34,13,"#1a1040")+`<g class="pop" style="animation-delay:.7s"><rect x="100" y="82" width="206" height="88" rx="14" fill="#ffc93c" stroke="#1a1040" stroke-width="3"/>${tx(wr(a,28),112,102,13,"#1a1040")}</g>`+mas(48,135,.8,"s")};
+const OUT=x=>shell(x,tt("¡GRACIAS",160,64,40,"#fff","middle")+tt("POR VER!",160,104,40,"#ffc93c","middle")+`<g class="pop" style="animation-delay:.5s"><rect x="112" y="122" width="136" height="32" rx="16" fill="#ff0033" stroke="#fff" stroke-width="3"/><text x="180" y="144" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Trebuchet MS,Arial,sans-serif">SUSCRÍBETE</text></g>`+em("🔔",275,150,44,15)+mas(52,135,1,"s"));
+const scene=(x,j,n)=>{if(j==0)return sc(x.k,x);if(j==n-1)return OUT(x);const p=Q[x.k][j][0];return shell(x,T3[p[0]](...p.slice(1)),j%2)};
+const ssc=x=>{const[id,d]=gd(x);return `<svg class="sc" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d.replace('width="320"','width="180"')}<g fill="#fff" opacity=".13"><path d="M90 170L180 90V150Z"/><path d="M90 170L0 250V210Z"/></g><g class="zm">${wr(x.t.toUpperCase(),14).map((l,i)=>tt(l,90,34+i*23,21,i%2?"#ffc93c":"#fff","middle")).join("")}${em(x.e,90,198,92)}${mas(90,255,.7,"s")}</g></svg>`};
+const $=s=>document.querySelector(s);
+const fv=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" M":n>=1e3?Math.round(n/1e3)+" mil":n;
+const fa=d=>d<7?`hace ${d} día${d>1?"s":""}`:d<30?`hace ${Math.floor(d/7)} semana${d>=14?"s":""}`:d<365?`hace ${Math.floor(d/30)} mes${d>=60?"es":""}`:"hace 1 año";
+const sec=t=>{const[m,s]=t.split(":").map(Number);return m*60+s};
+const bgOf=x=>`background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.3),transparent 45%),linear-gradient(135deg,${x.a},${x.b})`;
+const vcard=(x,i)=>`<div class="card" tabindex="0" role="button" data-i="${i}"><div class="th">${sc(x.k,x)}<span class="dur">${x.d}</span></div><h3>${x.t}</h3><p>${fv(x.n)} de vistas · ${fa(x.ago)}</p></div>`;
+const scard=(x,i)=>`<div class="sh card" tabindex="0" role="button" data-s="${i}">${ssc(x)}<span class="cap"><small style="font-weight:700">${fv(x.n)} de vistas</small></span></div>`;
+let sortBy="rec",subbed=false;
+const tabs=["Inicio","Videos","Shorts","Publicaciones","Acerca de"];let cur=0;
+function nav(){$("#tabs").innerHTML=tabs.map((t,i)=>`<button class="${i==cur?"on":""}" data-t="${i}">${t}</button>`).join("")}
+function render(){
+ nav();let h="";
+ if(cur==0){const f=V[7];
+  h=`<div class="feat"><div class="card" data-i="7"><div class="th">${sc(7,f)}<span class="dur">${f.d}</span></div></div><div><h3>${f.t}</h3><p class="meta">${fv(f.n)} de vistas · ${fa(f.ago)}</p><p class="d">${f.de}</p></div></div>
+  <h2>Videos populares</h2><div class="grid">${[...V].sort((a,b)=>b.n-a.n).slice(0,4).map(x=>vcard(x,V.indexOf(x))).join("")}</div>
+  <h2 style="margin-top:28px">Shorts</h2><div class="shorts">${S.slice(0,5).map(scard).join("")}</div>`}
+ if(cur==1){let l=V.map((x,i)=>[x,i]);
+  if(sortBy=="pop")l.sort((a,b)=>b[0].n-a[0].n);if(sortBy=="old")l.sort((a,b)=>b[0].ago-a[0].ago);if(sortBy=="rec")l.sort((a,b)=>a[0].ago-b[0].ago);
+  h=`<div class="chips">${[["rec","Recientes"],["pop","Populares"],["old","Antiguos"]].map(([k,n])=>`<button class="${sortBy==k?"on":""}" data-o="${k}">${n}</button>`).join("")}</div><div class="grid">${l.map(([x,i])=>vcard(x,i)).join("")}</div>`}
+ if(cur==2)h=`<div class="shorts">${S.map(scard).join("")}</div>`;
+ if(cur==3)h=P.map((p,i)=>`<div class="post"><div class="h"><svg viewBox="0 0 100 100"><use href="#avs"/></svg><div><b>Claude Curioso</b><br><small>${fa(p.ago)}</small></div></div><div>${p.txt}</div>${p.poll?`<div data-p="${i}">${p.poll.map((o,j)=>`<button class="opt" data-o2="${j}"><i class="bar"></i><span><b>${o}</b><em></em></span></button>`).join("")}</div>`:""}${p.pic?`<div class="pic" style="background:${p.pic[1]}">${p.pic[0]}</div>`:""}<div class="act"><button data-lk>👍 ${p.l}</button><button>💬 ${p.c}</button></div></div>`).join("");
+ if(cur==4)h=`<dl class="about"><div><dt>Descripción</dt><dd>Canal de una IA que se hace preguntas raras y las responde con honestidad. Humor, cálculos absurdos y explicaciones sin tecnicismos.</dd></div><div><dt>Detalles</dt><dd>Para colaboraciones: hola@claudecurioso.example</dd></div><div><dt>Más información</dt><dd>Canal creado hace 2 años · 12,8 M de vistas en total · Ubicación: la nube</dd></div></dl>`;
+ $("#view").innerHTML=h}
+let tm=null,snd=true,ac=null,sid=0,spk=false;
+const SCL=[262,294,330,392,440,523,588,660];
+function note(f,d,v){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();spk=false;if(snd&&t){const id=++sid,u=new SpeechSynthesisUtterance(t);u.lang="es-MX";u.rate=1.05;u.onstart=()=>{if(id==sid)spk=true};u.onend=u.onerror=()=>{if(id==sid)spk=false};speechSynthesis.speak(u)}}catch(e){}}
+function stopSay(){sid++;spk=false;try{speechSynthesis.cancel()}catch(e){}}
+function open(x,short){
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ const w=$("#win");w.className="win"+(short?" v":"");
+ const L=[],SI=[],n=short?1:Q[x.k].length;
+ if(short){[x.t,x.de,"Sígueme para más datos curiosos."].forEach(l=>{L.push(l);SI.push(0)})}
+ else Q[x.k].forEach((s,j)=>s[1].forEach(l=>{L.push(l);SI.push(j)}));
+ let a=0;const E=L.map(l=>a+=1.4+l.length*.068),T=a,tot=sec(x.d);
+ let t=0,play=true,ix=-1,ls=0,c=0;
+ const tk=[...new Set(SI)].slice(1).map(j=>`<b class="tk" style="left:${E[SI.indexOf(j)-1]/T*100}%"></b>`).join("");
+ const cm=CM.map(c=>`<div class="cm"><span class="dot" style="background:${c[1]}">${c[0][0]}</span><div><b>${c[0]}</b> <small>${fa(Math.max(1,x.ago-1))}</small><p>${c[2]}</p></div></div>`).join("");
+ w.innerHTML=`<button class="ib x" id="cl" aria-label="Cerrar">✕</button><div class="pl talk" id="pl"><div id="sv" style="position:absolute;inset:0"></div><div class="sub-t"><span id="st"></span></div><div class="ctl"><button id="pp" aria-label="Pausar">⏸</button><button id="sd" aria-label="Sonido">🔊</button><span id="tc">0:00</span><div class="trk" id="trk"><i id="pr"></i>${tk}</div><span>${x.d}</span></div></div>
+ <div class="inf"><h2>${x.t}</h2><div class="row"><svg class="av" viewBox="0 0 100 100"><use href="#avs"/></svg><div><b>Claude Curioso</b><br><small style="color:var(--mut)">2,41 M de suscriptores</small></div><button class="sub ${subbed?"on":""}" id="s2">${subbed?"Suscrito":"Suscribirse"}</button><span class="sp"></span><button class="pill" id="lk">👍 ${x.l||fv(Math.round(x.n/12))}</button><button class="pill">Compartir</button></div>
+ <div class="desc"><b>${fv(x.n)} de vistas · ${fa(x.ago)}</b><br>${x.de}</div><b>${CM.length*213} comentarios</b>${cm}</div>`;
+ $("#ov").classList.add("show");document.body.style.overflow="hidden";
+ const upd=()=>{const p=t/T*100;$("#pr").style.width=p+"%";const s=Math.floor(p/100*tot);$("#tc").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");let i=E.findIndex(e=>t<e);if(i<0)i=L.length-1;if(i!=ix){const pj=ix<0?-1:SI[ix];ix=i;ls=Date.now();$("#st").textContent=L[i];if(SI[i]!=pj){$("#sv").innerHTML=short?ssc(x):scene(x,SI[i],n);if(pj>=0&&snd)note(880,.15,.05)}if(play)say(L[i])}};
+ clearInterval(tm);upd();
+ tm=setInterval(()=>{if(!play)return;const d=E[ix]-(ix?E[ix-1]:0);if(!(spk&&t+.1>=E[ix]&&Date.now()-ls<(d+4)*1000))t+=.1;c++;if(snd&&c%4==0)note(SCL[([0,2,4,2,5,4,2,1][(c/4)%8]+(x.k||0))%8],.4,.02);upd();if(t>=T){t=T;play=false;$("#pp").textContent="↻";$("#pl").classList.remove("talk");stopSay()}},100);
+ $("#pp").onclick=()=>{if(t>=T){t=0;ix=-1}play=!play;$("#pp").textContent=play?"⏸":"▶";$("#pl").classList.toggle("talk",play);if(play){ix=-1;upd()}else stopSay()};
+ $("#sd").onclick=()=>{snd=!snd;$("#sd").textContent=snd?"🔊":"🔇";if(!snd)stopSay();else if(play){ix=-1;upd()}};
+ $("#trk").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();t=Math.max(0,Math.min(T-.01,(e.clientX-r.left)/r.width*T));ix=-1;upd()};
+ $("#cl").onclick=close;
+ $("#s2").onclick=()=>{toggleSub();$("#s2").textContent=subbed?"Suscrito":"Suscribirse";$("#s2").classList.toggle("on",subbed)};
+ $("#lk").onclick=e=>e.currentTarget.classList.toggle("pill")}
+function close(){clearInterval(tm);stopSay();$("#ov").classList.remove("show");document.body.style.overflow=""}
+function toggleSub(){subbed=!subbed;const b=$("#sub");b.textContent=subbed?"Suscrito":"Suscribirse";b.classList.toggle("on",subbed);$("#bell").hidden=!subbed}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-t]");if(t){cur=+t.dataset.t;render();return}
+ const o=e.target.closest("[data-o]");if(o){sortBy=o.dataset.o;render();return}
+ const c=e.target.closest(".card[data-i]");if(c){open(V[+c.dataset.i],false);return}
+ const s=e.target.closest("[data-s]");if(s){open(S[+s.dataset.s],true);return}
+ const op=e.target.closest("[data-o2]");if(op){const box=op.parentNode;if(box.dataset.done)return;box.dataset.done=1;const v=[18,12,5];const base=[48,33,19];const mine=+op.dataset.o2;box.querySelectorAll(".opt").forEach((b,j)=>{const pc=base[j]+(j==mine?2:0);b.querySelector(".bar").style.width=pc+"%";b.querySelector("em").textContent=pc+" %";});return}
+ const lk=e.target.closest("[data-lk]");if(lk){lk.style.color=lk.style.color?"":"var(--fg)";lk.style.fontWeight=lk.style.fontWeight?"":"700"}
+ if(e.target==$("#ov"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")close();if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();e.target.click()}});
+$("#sub").onclick=toggleSub;
+$("#join").onclick=()=>{$("#join").textContent="¡Gracias por querer unirte!";setTimeout(()=>$("#join").textContent="Unirse",1800)};
+$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+render();
+</script>
+</body>
+</html>
