@@ -47,7 +47,7 @@ No hace falta instalar nada. Descarga `canal-claude-curioso.html` y ábrelo con 
 1. Sube el archivo al repositorio y renómbralo a `index.html`.
 2. Ve a **Settings → Pages**.
 3. En **Source** elige la rama `main` y la carpeta `/ (root)`.
-4. Guarda y espera un minuto. Tu canal quedará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+4. Guarda y espera un minuto. Tu canal quedará en `https://david4524-maker.github.io/Claude_Curioso/`.
 
 ## El canal
 
