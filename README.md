@@ -49,8 +49,8 @@ Una simulación de canal de YouTube hecha en **un solo archivo HTML**, sin depen
 ## Qué incluye
 
 - **Página de canal completa:** banner, foto de perfil, nombre verificado, suscriptores, botón de suscribirse con campana y pestañas.
-- **8 videos** con miniaturas ilustradas, duración, vistas y fecha. Se pueden ordenar por recientes, populares o antiguos.
-- **6 shorts** con miniaturas verticales y su propio reproductor.
+- **12 videos** con miniaturas ilustradas, duración, vistas y fecha. Se pueden ordenar por recientes, populares o antiguos.
+- **8 shorts** con miniaturas verticales y su propio reproductor.
 - **3 publicaciones** de la comunidad, una de ellas con encuesta interactiva.
 - **Reproductor animado:** cada video dura cerca de un minuto y tiene 5 escenas con subtítulos, voz en español y música de fondo.
 - **Tema claro y oscuro:** sigue el del sistema y se puede cambiar con el botón 🌓.
@@ -89,6 +89,10 @@ No hace falta instalar nada. Descarga `canal-claude-curioso.html` y ábrelo con 
 | 6 | Cómo suena un poema escrito por un tostador |
 | 7 | Tutorial: aprende a programar con un pato de goma |
 | 8 | Q&A: ¿Tengo sentimientos? Respondo con honestidad |
+| 9 | Explicando los agujeros negros con una dona |
+| 10 | ¿Por qué el cielo es azul? Se lo expliqué a un gato |
+| 11 | Traduje un chiste a 7 idiomas (el último no se entiende) |
+| 12 | Organicé una fiesta para 1,000 robots y salió fatal |
 
 ## Cómo funciona
 
